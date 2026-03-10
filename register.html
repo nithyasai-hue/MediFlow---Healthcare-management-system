@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Patient Registration</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+<h2>Patient Registration</h2>
+
+<form id="registerForm">
+
+<input type="text" placeholder="Full Name" id="name" required>
+
+<input type="number" placeholder="Age" id="age" required>
+
+<select id="blood" required>
+<option value="">Blood Group</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select>
+
+<input type="tel" placeholder="Phone Number" id="phone" required>
+
+<input type="email" placeholder="Gmail Address" id="email" required>
+
+<input type="password" placeholder="Password" id="password" required>
+
+<button type="submit">Register</button>
+
+</form>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+document.getElementById("registerForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let patient = {
+
+name: document.getElementById("name").value,
+age: document.getElementById("age").value,
+blood: document.getElementById("blood").value,
+phone: document.getElementById("phone").value,
+email: document.getElementById("email").value,
+password: document.getElementById("password").value
+
+};
+
+localStorage.setItem("patient", JSON.stringify(patient));
+
+document.getElementById("message").innerText="Registration Successful!";
+
+setTimeout(()=>{
+
+window.location.href="healthform.html";
+
+},1500);
+
+});
+
+</script>
+
+</body>
+</html>

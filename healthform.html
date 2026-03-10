@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Health Details | MediFlow</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+<h2>Patient Health Details</h2>
+
+<form id="healthForm">
+
+<label>Health Problem</label>
+
+<input type="text" id="problem" placeholder="Enter your health problem (Example: heart pain, skin allergy)" required>
+
+
+<label>Symptoms</label>
+
+<textarea id="symptoms" placeholder="Describe your symptoms"></textarea>
+
+
+<label>Duration of Problem</label>
+
+<select id="duration">
+
+<option value="">Select Duration</option>
+<option>1 Day</option>
+<option>2-3 Days</option>
+<option>1 Week</option>
+<option>More than 1 Week</option>
+
+</select>
+
+
+<button type="submit">Submit Health Details</button>
+
+</form>
+
+<p id="done"></p>
+
+</div>
+
+
+<script>
+
+document.getElementById("healthForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let problem = document.getElementById("problem").value;
+let symptoms = document.getElementById("symptoms").value;
+let duration = document.getElementById("duration").value;
+
+let healthData = {
+
+problem: problem,
+symptoms: symptoms,
+duration: duration
+
+};
+
+localStorage.setItem("healthData", JSON.stringify(healthData));
+
+document.getElementById("done").innerHTML = "Health details submitted successfully! Redirecting to appointment booking...";
+
+setTimeout(function(){
+
+window.location.href = "appointment.html";
+
+},2000);
+
+});
+
+</script>
+
+</body>
+
+</html>

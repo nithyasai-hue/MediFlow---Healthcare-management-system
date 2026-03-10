@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Doctor Appointment</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+<h2>Book Doctor Appointment</h2>
+
+<p id="problemDisplay"></p>
+
+<label>Select Doctor</label>
+
+<select id="doctor">
+
+<option value="Cardiologist">Dr. Sharma - Cardiologist</option>
+
+<option value="Orthopedic">Dr. Mehta - Orthopedic</option>
+
+<option value="Dermatologist">Dr. Khan - Dermatologist</option>
+
+<option value="General">Dr. Rao - General Physician</option>
+
+</select>
+
+<label>Select Time Slot</label>
+
+<select>
+
+<option>09:00 AM</option>
+<option>10:00 AM</option>
+<option>11:30 AM</option>
+<option>01:00 PM</option>
+<option>03:00 PM</option>
+
+</select>
+
+<button onclick="bookAppointment()">Confirm Appointment</button>
+
+<p id="confirm"></p>
+
+</div>
+
+<script>
+
+let problem = localStorage.getItem("healthProblem");
+
+document.getElementById("problemDisplay").innerHTML =
+"Health Issue: " + problem;
+
+
+function bookAppointment(){
+
+document.getElementById("confirm").innerHTML =
+"Appointment Booked Successfully!";
+
+}
+
+</script>
+
+</body>
+</html>
